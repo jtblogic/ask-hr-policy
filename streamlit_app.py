@@ -1,9 +1,13 @@
 import os
 import streamlit as st
-from dotenv import load_dotenv
 from rag_engine import LightweightHRPolicyRAG
 
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 os.makedirs("uploaded_policies", exist_ok=True)
 
 st.set_page_config(page_title="HR Policy & Onboarding Assistant", page_icon="📋", layout="wide")
